@@ -44,6 +44,16 @@ input {
   letter-spacing: 0.14em;
 }
 
+.project-title {
+  margin: 0 0 12px;
+  color: #4568bd;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 h1 {
   margin: 0;
   font-size: clamp(2rem, 7vw, 2.75rem);
