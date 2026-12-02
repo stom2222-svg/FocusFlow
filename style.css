@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  color: #20283a;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(219, 231, 255, 0.62), transparent 42rem),
+    #f5f7fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100% - 32px, 680px);
+  margin: 0 auto;
+  padding: clamp(48px, 11vh, 100px) 0 32px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #526fbd;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  letter-spacing: 0.03em;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: #717b8e;
+  font-size: 0.98rem;
+}
+
+.task-card {
+  padding: clamp(20px, 5vw, 34px);
+  border: 1px solid #e8ebf2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(37, 52, 86, 0.08);
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #dfe4ed;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcfe;
+  color: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.task-form input:focus {
+  border-color: #6684d1;
+  box-shadow: 0 0 0 3px rgba(102, 132, 209, 0.16);
+}
+
+.task-form input::placeholder {
+  color: #9aa2b1;
+}
+
+.add-button {
+  flex: 0 0 auto;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #4568bd;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.add-button:hover {
+  background: #3658a9;
+}
+
+.add-button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(69, 104, 189, 0.35);
+  outline-offset: 2px;
+}
+
+.form-message {
+  min-height: 1.25rem;
+  margin: 8px 0 0;
+  color: #b54747;
+  font-size: 0.85rem;
+}
+
+.task-summary {
+  display: flex;
+  gap: 20px;
+  padding: 15px 0 13px;
+  border-bottom: 1px solid #edf0f5;
+  color: #758095;
+  font-size: 0.9rem;
+}
+
+.task-summary strong {
+  margin-left: 4px;
+  color: #37445d;
+  font-weight: 750;
+}
+
+.task-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.task-toggle {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid #c5ccda;
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.task-toggle[aria-pressed="true"] {
+  border-color: #5576c5;
+  background: #5576c5;
+}
+
+.task-toggle[aria-pressed="true"]::after {
+  content: "✓";
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.task-item.is-complete .task-text {
+  color: #929aaa;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #818a9b;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #fff1f0;
+  color: #b54747;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 30px 8px 18px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.page-footer {
+  margin-top: 24px;
+  color: #929aaa;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 480px) {
+  .app {
+    width: min(100% - 24px, 680px);
+    padding-top: 40px;
+  }
+
+  .task-card {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .task-form {
+    gap: 8px;
+  }
+
+  .add-button {
+    padding: 0 14px;
+  }
+}

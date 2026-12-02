@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>待辦事項管理器｜FocusFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <p class="eyebrow">FOCUSFLOW · 階段 1</p>
+      <h1>待辦事項</h1>
+      <p class="subtitle">把想做的事列下來，一步一步完成。</p>
+    </header>
+
+    <section class="task-card" aria-labelledby="task-heading">
+      <h2 id="task-heading" class="visually-hidden">管理待辦事項</h2>
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">新增待辦事項</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="200"
+          placeholder="例如：整理工作桌"
+          autocomplete="off"
+          required
+        >
+        <button class="add-button" type="submit">新增事項</button>
+      </form>
+
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+      <div class="task-summary" aria-live="polite">
+        <span>全部 <strong id="total-count">0</strong></span>
+        <span>未完成 <strong id="remaining-count">0</strong></span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="待辦事項清單"></ul>
+      <p class="empty-state" id="empty-state">目前還沒有事項，新增一件開始吧！</p>
+    </section>
+
+    <footer class="page-footer">完成一件，就向前一步。</footer>
+  </main>
+</body>
+</html>
